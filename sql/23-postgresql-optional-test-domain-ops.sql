@@ -5,7 +5,7 @@
 
 
 -- optional: test custom comparison operators for county, city domains
--- postgresql 18
+-- postgresql 18, 19
 
 
 

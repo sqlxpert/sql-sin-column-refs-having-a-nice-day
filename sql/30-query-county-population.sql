@@ -5,7 +5,7 @@
 
 
 -- find counties with population 1 million+
--- postgresql 18, mysql 8.4 (mariadb 11.4)
+-- postgresql 18 and 19, mysql 8.4 (mariadb 11.4)
 
 
 
@@ -118,7 +118,7 @@ group by
    county -- column name
 having
   sum(population) >= 1000000
-  -- population_total column alias not permitted by postgresql 18
+  -- population_total column alias not permitted by postgresql
   -- must repeat sum(population) expression (bad!)
 order by
    2 -- column number used to be required (worse!)
@@ -133,7 +133,7 @@ select
   ,county              as county2
   ,avg(population)     -- meaningless; gets arbitrary column name
   ,sum(length(county)) -- meaningless; gets arbitrary column name
-  ,sum(population)     -- gets duplicate arbitrary column name in postgresql 18
+  ,sum(population)     -- gets duplicate arbitrary column name in postgresql
   ,sum(population)     as population_total
   ,count(city)         as cities
 from
@@ -143,31 +143,31 @@ group by
    -- column name:
    -- county
 
-   -- postgresql 18, mysql 8.4 permit column alias:
+   -- postgresql, mysql permit column alias:
    county2
 
 having
-  -- postgresql 18 does not permit column alias
+  -- postgresql does not permit column alias
   -- (error: ... "population_total" does not exist):
   -- population_total >= 1000000
 
-  -- must repeat expression from select list in postgresql 18:
+  -- must repeat expression from select list in postgresql:
   sum(population) >= 1000000
 
 order by
    -- numbered column (column order from select list):
    6
 
-   -- postgresql 18, mysql 8.4 permit column alias:
+   -- postgresql, mysql permit column alias:
    -- population_total
 
-   -- postgresql 18 permits referencing the arbitrary column name:
+   -- postgresql permits referencing the arbitrary column name:
    -- avg
 
    -- no way to distinguish duplicate arbitrary column names
    -- (error: ... "sum" is ambiguous):
    -- sum
 
-   -- mysql 8.4 permits referencing the arbitrary column name:
+   -- mysql permits referencing the arbitrary column name:
    -- "avg(population)"
 ;

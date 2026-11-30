@@ -5,7 +5,7 @@
 
 
 -- populate database
--- postgresql 18, mysql 8.4 (mariadb 11.4)
+-- postgresql 18 and 19, mysql 8.4 (mariadb 11.4)
 
 
 

@@ -5,7 +5,7 @@
 
 
 -- create database
--- postgresql 18
+-- postgresql 18, 19
 
 
 

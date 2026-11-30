@@ -1,0 +1,19 @@
+# HAVING a nice day?
+# github.com/sqlxpert/sql-sin-column-refs-having-a-nice-day
+# GPLv3, Copyright Paul Marcelin
+
+# Default: ignore
+
+*
+
+# Exception: include
+
+!.gitignore
+
+!.gitattributes
+
+!LICENSE*.md
+!README.md
+!index.md
+!sql
+!sql/*.sql
