@@ -5,7 +5,7 @@
 
 
 -- create visibility map, calculate statistics
--- postgresql 18
+-- postgresql 18, 19
 
 
 
